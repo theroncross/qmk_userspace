@@ -29,7 +29,6 @@ enum charybdis_keymap_layers {
     LAYER_OSL,
     LAYER_NAV,
     LAYER_FUN,
-    LAYER_BROWSE,
 };
 
 #define SYM_SPC LT(LAYER_SYM, KC_SPC)
@@ -43,68 +42,49 @@ enum charybdis_keymap_layers {
 #define WS_2    LGUI(KC_2)
 #define WS_3    LGUI(KC_3)
 #define WS_4    LGUI(KC_4)
-#define WS_UP   LGUI(LSFT(KC_UP))
-#define WS_DOWN LGUI(LSFT(KC_DOWN))
+#define WN_UP   LGUI(KC_UP)
+#define WN_DOWN LGUI(KC_DOWN)
 #define WN_LEFT LGUI(KC_LEFT)
 #define WN_RGHT LGUI(KC_RGHT)
 #define WN_MAX  LGUI(KC_M)
 #define WN_EXIT LGUI(KC_Q)
 #define WN_RSIZ LGUI(KC_PENT)
 
-uint16_t achordion_timeout(uint16_t tap_hold_keycode) {
-  switch (tap_hold_keycode) {
-    case SYM_SPC:
-    case NAV_E:
-    case FUN_ENT:
-    case FUN_Y:
-      return 0;  // Bypass Achordion for these keys.
-  }
-
-  return 800;  // Otherwise use a timeout of 800 ms.
-}
-
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [LAYER_BASE] = LAYOUT_charybdis_3x5(
     KC_Q,   KC_V,   KC_M,   KC_P,  KC_K,          KC_SLSH,KC_COMM,KC_DOT, KC_X,   KC_Z,
     KC_N,   KC_R,   KC_S,   KC_T,  KC_G,          KC_QUOT,KC_A,   KC_I,   KC_H,   KC_C,
-    KC_B, KC_W, KC_F, KC_D, KC_J,                 KC_MINS,KC_O,   KC_U,   KC_L,   FUN_Y,
-                OSL(LAYER_OSL),SYM_SPC, FUN_ENT,  KC_TAB, NAV_E
+    KC_B,   KC_W,   KC_F,   KC_D,  KC_J,          KC_MINS,KC_O,   KC_U,   KC_L,   FUN_Y,
+                OSL(LAYER_OSL),SYM_SPC, FUN_ENT,  KC_COLN,NAV_E
   ),
 
   [LAYER_SYM] = LAYOUT_charybdis_3x5(
     KC_PIPE,KC_GRV, KC_ASTR,KC_AMPR,KC_LBRC,      KC_RBRC,KC_7,   KC_8,   KC_9,   KC_BSLS,
-    KC_SCLN,KC_CIRC,KC_PERC,KC_DLR, KC_LPRN,      KC_RPRN,KC_4,   KC_5,   KC_6,   KC_EQL,
+    KC_TAB, KC_CIRC,KC_PERC,KC_DLR, KC_LPRN,      KC_RPRN,KC_4,   KC_5,   KC_6,   KC_EQL,
     KC_TILD,KC_HASH,KC_AT,  KC_EXLM,KC_LCBR,      KC_RCBR,KC_1,   KC_2,   KC_3,   KC_PLUS,
-                    XXXXXXX,_______,XXXXXXX,      XXXXXXX,KC_0
+                    XXXXXXX,_______,XXXXXXX,      KC_SCLN,KC_0
   ),
 
   [LAYER_OSL] = LAYOUT_charybdis_3x5(
     KC_PIPE,KC_GRV, KC_ASTR,KC_AMPR,KC_LBRC,      KC_QUES,KC_LT,  KC_GT,  XXXXXXX,KC_BSLS,
-    KC_SCLN,KC_CIRC,KC_PERC,KC_DLR, KC_LPRN,      KC_DQUO,OSM(MOD_LSFT),OSM(MOD_LCTL),OSM(MOD_LALT),KC_EQL,
-    KC_TILD,KC_HASH,KC_AT,  KC_EXLM,KC_LCBR,      KC_UNDS,CW_TOGG,C(KC_BSPC),KC_BTN1,KC_PLUS,
-                    XXXXXXX,XXXXXXX,XXXXXXX,      KC_COLN,KC_ESC
+    KC_TAB, KC_CIRC,KC_PERC,KC_DLR, KC_LPRN,      KC_DQUO,OSM(MOD_LSFT),OSM(MOD_LCTL),OSM(MOD_LALT),OSM(MOD_LGUI),
+    KC_TILD,KC_HASH,KC_AT,  KC_EXLM,KC_LCBR,      KC_UNDS,CW_TOGG,C(KC_BSPC),XXXXXXX,KC_PLUS,
+                    XXXXXXX,XXXXXXX,XXXXXXX,      KC_SCLN,KC_ESC
   ),
 
   [LAYER_NAV] = LAYOUT_charybdis_3x5(
-    XXXXXXX,KC_HOME,KC_UP,  KC_END, KC_PGUP,      KC_PSCR,TAB_PRV,WS_UP,  TAB_NXT,XXXXXXX,
-    XXXXXXX,KC_LEFT,KC_DOWN,KC_RGHT,KC_PGDN,      KC_LGUI,WN_LEFT,WS_DOWN,WN_RGHT,XXXXXXX,
+    XXXXXXX,KC_HOME,KC_UP,  KC_END, KC_PGUP,      KC_PSCR,TAB_PRV,WN_UP,  TAB_NXT,XXXXXXX,
+    XXXXXXX,KC_LEFT,KC_DOWN,KC_RGHT,KC_PGDN,      KC_LGUI,WN_LEFT,WN_DOWN,WN_RGHT,XXXXXXX,
     XXXXXXX,XXXXXXX,XXXXXXX,XXXXXXX,XXXXXXX,      WN_MAX, WS_1,   WS_2,   WS_3,   WS_4,
-                    KC_DEL, KC_BSPC,KC_ENT,       XXXXXXX,_______
+                    KC_DEL, KC_BSPC,XXXXXXX,      XXXXXXX,_______
   ),
 
   [LAYER_FUN] = LAYOUT_charybdis_3x5(
     KC_F9,  KC_F10, KC_F11, KC_F12, XXXXXXX,      XXXXXXX,KC_WBAK,KC_VOLU,KC_WFWD,XXXXXXX,
-    KC_F5,  KC_F6,  KC_F7, KC_F8,TG(LAYER_BROWSE),WN_RSIZ,KC_MPRV,KC_VOLD,KC_MNXT,DRGSCRL,
+    KC_F5,  KC_F6,  KC_F7,  KC_F8,  XXXXXXX,      WN_RSIZ,KC_MPRV,KC_VOLD,KC_MNXT,DRGSCRL,
     KC_F1,  KC_F2,  KC_F3,  KC_F4,  XXXXXXX,      DRG_TOG,KC_BTN1,KC_BTN3,KC_BTN2,_______,
                     QK_BOOT,QK_RBT, _______,      KC_MPLY,KC_MUTE
-  ),
-
-  [LAYER_BROWSE] = LAYOUT_charybdis_3x5(
-    XXXXXXX,XXXXXXX,XXXXXXX,XXXXXXX,XXXXXXX,      KC_PGUP,KC_WBAK,KC_VOLU,KC_WFWD,XXXXXXX,
-    XXXXXXX,XXXXXXX,XXXXXXX,XXXXXXX,TG(LAYER_BROWSE),KC_PGDN,KC_MPRV,KC_VOLD,KC_MNXT,XXXXXXX,
-    XXXXXXX,WS_3,   WS_2,   WS_1,   XXXXXXX,      DRG_TOG,KC_BTN1,KC_BTN3,KC_BTN2,XXXXXXX,
-                    XXXXXXX,DRGSCRL,XXXXXXX,      KC_MPLY,KC_MUTE
   ),
 };
 // clang-format on
